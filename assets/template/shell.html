@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div id="app" class="cl-app">
+  <header class="cl-top">
+    <div class="cl-brand">
+      <span class="cl-logo" aria-hidden="true">⚗</span>
+      <div class="cl-brand-text">
+        <h1 id="cl-title"></h1>
+        <p id="cl-sub"></p>
+      </div>
+    </div>
+    <div class="cl-top-actions">
+      <button class="cl-btn cl-only-narrow" id="cl-toggle-left" title="显示/隐藏步骤">步骤</button>
+      <button class="cl-btn cl-only-narrow" id="cl-toggle-right" title="显示/隐藏面板">面板</button>
+      <button class="cl-btn cl-btn-icon" id="cl-play" title="暂停 / 继续">⏸</button>
+      <div class="cl-seg" id="cl-speed" title="实验速度">
+        <button data-v="0.5">0.5×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="4">4×</button>
+      </div>
+      <button class="cl-btn" id="cl-reset" title="恢复初始状态">↺ 重置</button>
+      <button class="cl-btn is-on" id="cl-labels" title="显示/隐藏仪器标签">标签</button>
+      <button class="cl-btn" id="cl-micro" title="打开/关闭微观视窗">微观</button>
+      <button class="cl-btn" id="cl-quality" title="切换画质">画质</button>
+      <button class="cl-btn cl-btn-icon" id="cl-help" title="操作说明">?</button>
+    </div>
+  </header>
+  <main class="cl-main" id="cl-main">
+    <aside class="cl-panel cl-left" id="cl-left"></aside>
+    <section class="cl-stage" id="cl-stage">
+      <canvas id="cl-canvas" tabindex="0"></canvas>
+      <div class="cl-labels" id="cl-label-layer"></div>
+      <div class="cl-hud-top" id="cl-hud-top"></div>
+      <div class="cl-toast" id="cl-toast"></div>
+      <div class="cl-micro" id="cl-micro-panel" hidden>
+        <div class="cl-micro-head"><span id="cl-micro-title"></span><button id="cl-micro-close" title="关闭">×</button></div>
+        <div class="cl-micro-view" id="cl-micro-view"><div class="cl-micro-labels" id="cl-micro-labels"></div></div>
+        <div class="cl-micro-cap" id="cl-micro-cap"></div>
+      </div>
+      <div class="cl-cams" id="cl-cams"></div>
+      <div class="cl-tip" id="cl-tip">拖动旋转 · 滚轮缩放 · 右键平移 · 点击仪器查看</div>
+      <div class="cl-fatal" id="cl-fatal" hidden></div>
+    </section>
+    <aside class="cl-panel cl-right" id="cl-right"></aside>
+  </main>
+  <div class="cl-overlay" id="cl-help-overlay" hidden>
+    <div class="cl-dialog">
+      <h2>操作说明</h2>
+      <ul>
+        <li><b>旋转</b>：按住鼠标左键拖动；<b>缩放</b>：滚轮；<b>平移</b>：按住右键拖动。</li>
+        <li><b>实验步骤</b>（左侧）：点击任意步骤可直接跳转；“自动演示”会按顺序播放并自动揭示现象。</li>
+        <li><b>参数调节</b>（右侧）：随时拖动滑块或切换开关，实验会实时响应；故意改成错误条件可以观察后果。</li>
+        <li><b>方程式</b>（右侧）：点击条目可定位到对应装置；“微观”按钮播放分子层面的反应过程。</li>
+        <li><b>点击仪器</b>：3D 场景中的器皿可以点击，会显示名称与作用。</li>
+        <li>顶部可暂停、调整速度、重置实验、开关标签与微观视窗、切换画质。</li>
+      </ul>
+      <button class="cl-btn cl-btn-primary" id="cl-help-close">知道了</button>
+    </div>
+  </div>
+</div>
+<script>
+/*__THREE__*/
+</script>
+<script>
+/*__ENGINE__*/
+</script>
+<script>
+/*__EXPERIMENT__*/
+</script>
+</body>
+</html>
